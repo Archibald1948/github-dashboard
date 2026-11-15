@@ -1,5 +1,3 @@
-// 토큰 소유자가 가진 비공개 레포 개수만 반환한다. 레포 이름 등 상세 정보는 노출하지 않는다.
-// per_page=1로 요청하면 Link 헤더의 last 페이지 번호가 곧 전체 개수가 된다.
 const GITHUB_API =
   'https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=1';
 
