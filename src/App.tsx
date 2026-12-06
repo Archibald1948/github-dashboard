@@ -6,6 +6,7 @@ import {
   fetchStarred,
   fetchPublicEvents,
   fetchPrivateRepoCount,
+  getLastActivity,
 } from '@/lib/github';
 import { GITHUB_USERNAME } from '@/lib/constants';
 import { ProfileHeader } from '@/components/ProfileHeader';
@@ -47,7 +48,10 @@ function LoadingSkeleton() {
 function sortRepos(repos: GitHubRepo[], sort: SortOption): GitHubRepo[] {
   return [...repos].sort((a, b) => {
     if (sort === 'name') return a.name.localeCompare(b.name);
-    return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+    return (
+      new Date(getLastActivity(b)).getTime() -
+      new Date(getLastActivity(a)).getTime()
+    );
   });
 }
 
