@@ -22,7 +22,14 @@ export interface GitHubRepo {
   language: string | null;
   topics: string[];
   updated_at: string;
+  pushed_at: string | null;
   homepage: string | null;
+}
+
+// GitHub 레포 목록의 "Updated ~"와 같은 값(pushed_at)을 쓴다.
+// updated_at은 설명·토픽·스타 같은 메타데이터가 바뀔 때만 갱신돼 커밋 활동을 놓친다.
+export function getLastActivity(repo: GitHubRepo): string {
+  return repo.pushed_at ?? repo.updated_at;
 }
 
 export interface GitHubEvent {
