@@ -1,4 +1,5 @@
 import type { GitHubRepo } from '@/lib/github';
+import { getLastActivity } from '@/lib/github';
 import { getLanguageColor, getRelativeTime } from '@/lib/constants';
 import {
   Card,
@@ -65,7 +66,7 @@ export function RepoCard({ repo }: RepoCardProps) {
                 </span>
               )}
             </div>
-            <span>{getRelativeTime(repo.updated_at)}</span>
+            <span>{getRelativeTime(getLastActivity(repo))}</span>
           </div>
 
           {repo.topics.length > 0 && (
