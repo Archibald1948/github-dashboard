@@ -57,7 +57,7 @@ export async function fetchRepos(): Promise<GitHubRepo[]> {
 
   while (true) {
     const res = await fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&page=${page}`,
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed&page=${page}`,
     );
     if (!res.ok) throw new Error('Failed to fetch repos');
     const repos: GitHubRepo[] = await res.json();
