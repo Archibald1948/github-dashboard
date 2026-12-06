@@ -47,7 +47,8 @@ function LoadingSkeleton() {
 
 function sortRepos(repos: GitHubRepo[], sort: SortOption): GitHubRepo[] {
   return [...repos].sort((a, b) => {
-    if (sort === 'name') return a.name.localeCompare(b.name);
+    if (sort === 'name-asc') return a.name.localeCompare(b.name);
+    if (sort === 'name-desc') return b.name.localeCompare(a.name);
     return (
       new Date(getLastActivity(b)).getTime() -
       new Date(getLastActivity(a)).getTime()
