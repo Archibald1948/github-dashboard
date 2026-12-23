@@ -150,14 +150,22 @@ const REPO_SUMMARIES: Record<string, string> = {
   'devAon/Eclipse-GitHub-Coraboration-Tutorial': 'Eclipse로 배우는 초심자용 GitHub 협업 튜토리얼입니다.',
 };
 
-// 등록된 설명이 없으면 원문이 한국어일 때만 그대로 쓰고, 아니면 한국어 안내로 대신한다.
-export function getRepoSummary(repo: GitHubRepo): string {
+// 등록된 설명이나 한국어 원문. 둘 다 없으면 null이고, 매주 도는 설명 점검도 이 기준을 쓴다.
+export function findRepoSummary(
+  repo: Pick<GitHubRepo, 'full_name' | 'description'>,
+): string | null {
   const summary = REPO_SUMMARIES[repo.full_name];
   if (summary) return summary;
-  if (repo.description && /[가-힣]/.test(repo.description)) {
-    return repo.description;
-  }
-  return repo.language
-    ? `아직 한국어 설명이 없습니다. 주 언어는 ${repo.language}입니다.`
-    : '아직 한국어 설명이 없습니다.';
+  return repo.description && /[가-힣]/.test(repo.description)
+    ? repo.description
+    : null;
+}
+
+export function getRepoSummary(repo: GitHubRepo): string {
+  return (
+    findRepoSummary(repo) ??
+    (repo.language
+      ? `아직 한국어 설명이 없습니다. 주 언어는 ${repo.language}입니다.`
+      : '아직 한국어 설명이 없습니다.')
+  );
 }
